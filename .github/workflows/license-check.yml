@@ -1,0 +1,16 @@
+name: License check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  mitnc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check MITNC-1.0 integration
+        run: python3 scripts/check-license.py .
